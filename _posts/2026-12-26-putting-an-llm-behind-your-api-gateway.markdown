@@ -35,7 +35,7 @@ In Azure API Management, store the provider key as a *named value* backed by Key
   <!-- Strip anything the caller sent; the gateway owns the credential -->
   <set-header name="Authorization" exists-action="delete" />
   <set-header name="x-api-key" exists-action="override">
-    <value>{{llm-provider-key}}</value>  <!-- Key Vault-backed named value -->
+    <value>{% raw %}{{llm-provider-key}}{% endraw %}</value>  <!-- Key Vault-backed named value -->
   </set-header>
   <!-- Pin the API version centrally so upgrades are a gateway change,
        not a redeployment of every app -->
@@ -84,7 +84,7 @@ LLM APIs throttle (HTTP 429) and occasionally return 5xx. Retrying blindly makes
 
 Note the generous backend timeout: generation is slow, and a gateway default of 30 seconds will kill legitimate long completions. Set it deliberately, per use case, and document why.
 
-## Step 4 — Observability: log the metadata, not the prompt
+## Step 4 - Observability: log the metadata, not the prompt
 
 For every call, emit a structured event: timestamp, subscription, model, input tokens, output tokens, latency, status, retry count, and a correlation ID you propagate to the application so a support ticket can be traced end to end.
 
